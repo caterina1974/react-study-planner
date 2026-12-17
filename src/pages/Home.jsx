@@ -1,45 +1,30 @@
 import Button from '../components/Button'
 import StatCard from '../components/StatCard'
-
-const sampleItems = [
-  {
-    id: 1,
-    title: 'React 기초 공부',
-    status: '진행 중',
-  },
-  {
-    id: 2,
-    title: 'JavaScript 복습',
-    status: '완료',
-  },
-  {
-    id: 3,
-    title: 'Supabase 실습',
-    status: '예정',
-  },
-]
+import Loading from '../components/Loading'
+import ErrorState from '../components/ErrorState'
+import useItems from '../hooks/useItems'
 
 export default function Home() {
-  const total = sampleItems.length
+  const { items, loading, error, refetch } = useItems()
 
-  const planned = sampleItems.filter(
+  const total = items.length
+
+  const planned = items.filter(
     (item) => item.status === '예정'
   ).length
 
-  const inProgress = sampleItems.filter(
+  const inProgress = items.filter(
     (item) => item.status === '진행 중'
   ).length
 
-  const completed = sampleItems.filter(
+  const completed = items.filter(
     (item) => item.status === '완료'
   ).length
 
   return (
     <section className="home-page">
       <div className="hero">
-        <p className="eyebrow">
-          MY STUDY PLANNER
-        </p>
+        <p className="eyebrow">MY STUDY PLANNER</p>
 
         <h1>오늘도 한 걸음 성장하기</h1>
 
@@ -49,17 +34,11 @@ export default function Home() {
         </p>
 
         <div className="hero-actions">
-          <Button
-            to="/items"
-            variant="primary"
-          >
+          <Button to="/items" variant="primary">
             학습 목록 보기
           </Button>
 
-          <Button
-            to="/items/new"
-            variant="secondary"
-          >
+          <Button to="/items/new" variant="secondary">
             새 학습 등록
           </Button>
         </div>
@@ -71,39 +50,28 @@ export default function Home() {
       >
         <h2>나의 학습 현황</h2>
 
-        <p>
-          현재 학습 계획의 진행 상황을 확인하세요.
-        </p>
+        <p>현재 학습 계획의 진행 상황을 확인하세요.</p>
 
-        <div className="stats-grid">
-          <StatCard
-            label="전체 학습"
-            value={total}
-          />
-
-          <StatCard
-            label="학습 예정"
-            value={planned}
-          />
-
-          <StatCard
-            label="진행 중"
-            value={inProgress}
-          />
-
-          <StatCard
-            label="학습 완료"
-            value={completed}
-          />
-        </div>
+        {loading ? (
+          <Loading message="학습 현황을 불러오는 중입니다." />
+        ) : error ? (
+          <ErrorState message={error} onRetry={refetch} />
+        ) : (
+          <div className="stats-grid">
+            <StatCard label="전체 학습" value={total} />
+            <StatCard label="학습 예정" value={planned} />
+            <StatCard label="진행 중" value={inProgress} />
+            <StatCard label="학습 완료" value={completed} />
+          </div>
+        )}
       </section>
 
       <section className="intro-section">
         <h2>나만의 학습 관리 공간</h2>
 
         <p>
-          학습 목표를 기록하고 진행 상황을
-          확인하며 꾸준히 성장할 수 있는 공간입니다.
+          학습 목표를 기록하고 진행 상황을 확인하며
+          꾸준히 성장할 수 있는 공간입니다.
         </p>
       </section>
     </section>

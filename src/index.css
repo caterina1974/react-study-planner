@@ -890,3 +890,207 @@ button:disabled {
     transition-duration: 0.01ms !important;
   }
 }
+/* 삭제 확인 영역 */
+.delete-confirm {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid var(--danger);
+  border-radius: 12px;
+  background: var(--surface);
+  animation: pageFadeIn 0.3s ease-out;
+}
+
+.delete-confirm h2 {
+  color: var(--danger);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}/* ========================================
+   테마 전환 버튼
+======================================== */
+
+.theme-toggle {
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+.theme-toggle:hover {
+  background: var(--primary-light);
+}
+
+/* ========================================
+   다크 모드
+======================================== */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --primary: #60a5fa;
+  --primary-hover: #93c5fd;
+  --primary-light: #1e3a5f;
+  --background: #0f172a;
+  --surface: #1e293b;
+  --text: #e2e8f0;
+  --muted: #a8b8cc;
+  --border: #334155;
+  --success: #4ade80;
+  --danger: #f87171;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .site-header {
+  background: var(--surface);
+}
+
+[data-theme='dark'] .hero {
+  background: linear-gradient(
+    135deg,
+    #172554,
+    #1e40af
+  );
+}
+
+[data-theme='dark'] .site-footer {
+  background: #020617;
+}
+
+[data-theme='dark'] .btn.primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .btn.primary:hover {
+  background: #1d4ed8;
+}
+
+[data-theme='dark'] .btn.danger {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+[data-theme='dark'] .status-badge.planned {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+[data-theme='dark'] .status-badge.in-progress {
+  background: #1e3a8a;
+  color: #bfdbfe;
+}
+
+[data-theme='dark'] .status-badge.completed {
+  background: #14532d;
+  color: #bbf7d0;
+}
+
+[data-theme='dark'] .invalid-path,
+[data-theme='dark'] .tech-list span {
+  background: var(--primary-light);
+  color: var(--text);
+}
+
+[data-theme='dark'] input,
+[data-theme='dark'] textarea,
+[data-theme='dark'] select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* 부드러운 테마 전환 */
+
+body,
+.site-header,
+.study-card,
+.stat-card,
+.detail-card,
+.study-form,
+.about-card,
+.intro-section,
+.empty-state,
+.error-state,
+.loading-state,
+.not-found-card,
+.site-footer {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* 사용자 보안 인증 화면 */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--background);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  animation: pageFadeIn 0.4s ease-out;
+}
+
+.auth-card .eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.auth-card .btn {
+  width: 100%;
+}
+
+.auth-note {
+  font-size: 13px;
+  color: var(--muted);
+}

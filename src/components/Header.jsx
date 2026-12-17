@@ -1,8 +1,11 @@
 import { Link, NavLink } from 'react-router-dom'
+import { useTheme } from '../context/theme'
 
 export default function Header({
   siteName = 'My Study Planner',
 }) {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -10,14 +13,10 @@ export default function Header({
           <span className="logo-icon" aria-hidden="true">
             📚
           </span>
-
           <span>{siteName}</span>
         </Link>
 
-        <nav
-          className="main-nav"
-          aria-label="주 메뉴"
-        >
+        <nav className="main-nav" aria-label="주 메뉴">
           <NavLink
             to="/"
             end
@@ -55,6 +54,18 @@ export default function Header({
           >
             사이트 소개
           </NavLink>
+
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label="다크 모드"
+            aria-pressed={theme === 'dark'}
+          >
+            {theme === 'light'
+              ? '🌙 다크 모드'
+              : '☀️ 라이트 모드'}
+          </button>
         </nav>
       </div>
     </header>

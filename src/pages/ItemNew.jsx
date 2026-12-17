@@ -1,9 +1,13 @@
+import { useNavigate } from 'react-router-dom'
 import StudyForm from '../components/StudyForm'
+import { createItem } from '../lib/supabase'
 
 export default function ItemNew() {
-  async function handleCreate() {
-    // 실제 데이터베이스 저장 기능은
-    // Supabase 연결 단계에서 구현합니다.
+  const navigate = useNavigate()
+
+  async function handleCreate(values) {
+    const item = await createItem(values)
+    navigate(`/items/${item.id}`, { replace: true })
   }
 
   return (
@@ -11,10 +15,7 @@ export default function ItemNew() {
       <div className="page-heading">
         <div>
           <h1>새 학습 등록</h1>
-
-          <p>
-            새로운 학습 목표와 계획을 등록하세요.
-          </p>
+          <p>새로운 학습 목표와 계획을 등록하세요.</p>
         </div>
       </div>
 
@@ -27,7 +28,6 @@ export default function ItemNew() {
         onSubmit={handleCreate}
         submitLabel="등록하기"
         cancelTo="/items"
-        successMessage="입력 검증이 완료되었습니다. 실제 데이터 저장 기능은 추후 연결됩니다."
       />
     </section>
   )
